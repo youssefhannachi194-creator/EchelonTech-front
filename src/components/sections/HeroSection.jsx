@@ -71,7 +71,7 @@ function HeroSection() {
     <div className="relative z-10 container mx-auto px-4 pt-12 pb-0">
       <div className="text-center">
         <h1 className="text-5xl font-bold mb-4">
-          Welcome to <span className="gradient-text">EchelonTech</span>
+          Welcome to <span className="text-purple-400">EchelonTech</span>
         </h1>
         <p className="text-xl text-gray-300 mb-6">
           Elite Gaming Laptops for Elite Gamers
@@ -105,27 +105,25 @@ function HeroSection() {
               ))}
             </div>
 
-            {/* Navigation Buttons */}
             <button
               onClick={prevSlide}
-              className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-purple-600 text-white p-2 rounded-full transition-colors"
+              className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-purple-600 text-white p-2 rounded-full transition-colors cursor-pointer"
             >
               ←
             </button>
             <button
               onClick={nextSlide}
-              className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-purple-600 text-white p-2 rounded-full transition-colors"
+              className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-purple-600 text-white p-2 rounded-full transition-colors cursor-pointer"
             >
               →
             </button>
 
-            {/* Dots Indicator */}
             <div className="flex justify-center gap-2 mt-4">
               {laptopImages.map((_, index) => (
                 <button
                   key={index}
                   onClick={() => setCurrentIndex(index)}
-                  className={`w-2 h-2 rounded-full transition-all ${
+                  className={`w-2 h-2 rounded-full transition-all cursor-pointer ${
                     index === currentIndex ? "bg-purple-500 w-4" : "bg-gray-500"
                   }`}
                 />
@@ -135,28 +133,11 @@ function HeroSection() {
           <div className="h-5"></div>
         </div>
 
-        {/* Shop Now Button */}
         <button
           onClick={handleShopNowClick}
           className="px-8 py-3 bg-linear-to-r from-purple-600 to-cyan-600 hover:from-purple-700 hover:to-cyan-700 rounded-lg font-semibold text-white transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-purple-500/50 cursor-pointer min-w-40"
         >
-          <span className="relative z-10 inline-flex items-center gap-2">
-            Shop Now
-            <svg
-              className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M13 7l5 5m0 0l-5 5m5-5H6"
-              />
-            </svg>
-          </span>
-          <div className="absolute inset-0 bg-linear-to-r from-purple-700 to-cyan-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+          Shop Now →
         </button>
       </div>
     </div>

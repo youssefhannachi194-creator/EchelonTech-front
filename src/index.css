@@ -160,7 +160,7 @@ body::before {
   background: #a78bfa;
 }
 
-/* Fade In Animation for About Page - ADD THIS */
+/* Fade In Animation for About Page 
 @keyframes fade-in {
   from {
     opacity: 0;

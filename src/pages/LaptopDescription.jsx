@@ -1,13 +1,17 @@
-import React, { useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams, Link } from "react-router-dom";
 import { getLaptopById } from "../JS/Actions/laptopActions";
 import Loading from "../components/UI/Loading";
+import EditLaptop from "../components/UI/EditLaptop";
+import DeleteLaptop from "../components/UI/DeleteLaptop";
+import CartModal from "../components/UI/CartModal";
 
 const LaptopDescription = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
-  const laptop = useSelector((state) => state.laptopReducer?.laptop || null);
+  const [showCartModal, setShowCartModal] = useState(false);
+  const laptop = useSelector((state) => state.laptopReducer?.laptop);
   const load = useSelector((state) => state.laptopReducer?.load || false);
   const error = useSelector((state) => state.laptopReducer?.errors || null);
 
@@ -25,6 +29,12 @@ const LaptopDescription = () => {
           useGrouping: false,
         })
       : "0.000";
+
+  const handleAddToCart = (laptop) => {
+    console.log("Added to cart:", laptop);
+    setShowCartModal(false);
+    alert(`${laptop.make} ${laptop.model} added to cart!`);
+  };
 
   if (load) {
     return <Loading />;
@@ -56,8 +66,9 @@ const LaptopDescription = () => {
       <div className="min-h-screen bg-linear-to-br from-gray-900 to-gray-800 flex items-center justify-center">
         <div className="text-center">
           <p className="text-gray-400 text-lg mb-4">Laptop not found</p>
+          <p className="text-gray-500 text-sm">ID: {id}</p>
           <Link to="/marketplace">
-            <button className="px-6 py-2 bg-purple-600 hover:bg-purple-700 rounded-lg text-white transition-all duration-300">
+            <button className="mt-4 px-6 py-2 bg-purple-600 hover:bg-purple-700 rounded-lg text-white transition-all duration-300">
               Back to Marketplace
             </button>
           </Link>
@@ -86,6 +97,14 @@ const LaptopDescription = () => {
                   "https://via.placeholder.com/400x300?text=No+Image";
               }}
             />
+
+            <div className="flex gap-3 mt-6 justify-center">
+              <EditLaptop laptop={laptop} />
+              <DeleteLaptop
+                laptopId={laptop._id}
+                laptopName={`${laptop.make} ${laptop.model}`}
+              />
+            </div>
           </div>
 
           <div>
@@ -110,16 +129,22 @@ const LaptopDescription = () => {
                 {laptop.description}
               </p>
             </div>
+
             <div className="flex flex-wrap gap-4">
-              <Link to={`/checkout/${laptop._id}`} className="flex-1">
-                <button className="w-full px-8 py-3 bg-linear-to-r from-purple-600 to-cyan-600 hover:from-purple-700 hover:to-cyan-700 rounded-lg font-semibold text-white transition-all duration-300 transform hover:scale-105">
-                  Buy Now
-                </button>
-              </Link>
-              <button className="px-6 py-3 bg-gray-700 hover:bg-gray-600 rounded-lg font-semibold text-white transition-all duration-300 transform hover:scale-105">
+              <button
+                onClick={() => setShowCartModal(true)}
+                className="flex-1 px-8 py-3 bg-linear-to-r from-purple-600 to-cyan-600 hover:from-purple-700 hover:to-cyan-700 rounded-lg font-semibold text-white transition-all duration-300 transform hover:scale-105 cursor-pointer"
+              >
+                Buy Now
+              </button>
+              <button
+                onClick={() => setShowCartModal(true)}
+                className="flex-1 px-8 py-3 bg-gray-700 hover:bg-gray-600 rounded-lg font-semibold text-white transition-all duration-300 transform hover:scale-105 cursor-pointer"
+              >
                 Add to Cart
               </button>
             </div>
+
             <div className="mt-8 pt-8 border-t border-gray-700">
               <h3 className="text-xl font-semibold text-white mb-4">
                 Specifications
@@ -152,6 +177,15 @@ const LaptopDescription = () => {
           </div>
         </div>
       </div>
+
+      {/* Cart Modal */}
+      {showCartModal && (
+        <CartModal
+          laptop={laptop}
+          onClose={() => setShowCartModal(false)}
+          onConfirm={handleAddToCart}
+        />
+      )}
     </div>
   );
 };
